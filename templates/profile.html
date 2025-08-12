@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Pawsome Training{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex align-items-center mb-4">
+                {% if user.profile_image_url %}
+                    <img src="{{ user.profile_image_url }}" alt="Profile Picture" 
+                         class="rounded-circle me-3" width="64" height="64" style="object-fit: cover;">
+                {% else %}
+                    <i class="fas fa-user-circle text-muted me-3" style="font-size: 4rem;"></i>
+                {% endif %}
+                <div>
+                    <h1 class="display-6 fw-bold mb-1">My Profile</h1>
+                    <p class="text-muted mb-0">Manage your account information</p>
+                </div>
+            </div>
+
+            {% if not user.profile_completed %}
+                <div class="alert alert-warning" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Complete your profile</strong> to start booking appointments. Required fields are marked with *.
+                </div>
+            {% endif %}
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i>Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="title" class="form-label fw-bold">Title *</label>
+                                <select class="form-select" id="title" name="title" required>
+                                    <option value="">Select...</option>
+                                    <option value="Mr" {% if user.title == 'Mr' %}selected{% endif %}>Mr</option>
+                                    <option value="Mrs" {% if user.title == 'Mrs' %}selected{% endif %}>Mrs</option>
+                                    <option value="Ms" {% if user.title == 'Ms' %}selected{% endif %}>Ms</option>
+                                    <option value="Miss" {% if user.title == 'Miss' %}selected{% endif %}>Miss</option>
+                                    <option value="Dr" {% if user.title == 'Dr' %}selected{% endif %}>Dr</option>
+                                    <option value="Prof" {% if user.title == 'Prof' %}selected{% endif %}>Prof</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="first_name" class="form-label fw-bold">First Name *</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" 
+                                       value="{{ user.first_name or '' }}" required>
+                            </div>
+                            <div class="col-md-5 mb-3">
+                                <label for="last_name" class="form-label fw-bold">Last Name *</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" 
+                                       value="{{ user.last_name or '' }}" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label fw-bold">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" 
+                                       value="{{ user.email or '' }}" readonly>
+                                <div class="form-text">Email cannot be changed and comes from your account.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone_number" class="form-label fw-bold">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone_number" name="phone_number" 
+                                       value="{{ user.phone_number or '' }}" required 
+                                       placeholder="e.g., 07700 123456">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="home_address" class="form-label fw-bold">Home Address (UK)</label>
+                            <textarea class="form-control" id="home_address" name="home_address" 
+                                      rows="3" placeholder="Enter your UK address (optional)">{{ user.home_address or '' }}</textarea>
+                            <div class="form-text">This field is optional but helps us provide better service.</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg me-md-2">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Password Change Section -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lock me-2"></i>Change Password
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="current_password" class="form-label">Current Password</label>
+                            <input type="password" class="form-control" id="current_password" name="current_password" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="new_password" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="new_password" name="new_password" required minlength="6">
+                            <div class="form-text">Password must be at least 6 characters long</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="confirm_password" class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" required minlength="6">
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-key me-2"></i>Update Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Account Status Card -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Account Status</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-2">
+                                {% if user.profile_completed %}
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="text-success">Profile Complete</span>
+                                {% else %}
+                                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                    <span class="text-warning">Profile Incomplete</span>
+                                {% endif %}
+                            </div>
+                            <small class="text-muted">
+                                {% if user.profile_completed %}
+                                    You can book appointments anytime!
+                                {% else %}
+                                    Complete required fields to book appointments.
+                                {% endif %}
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-calendar text-info me-2"></i>
+                                <span>Member since {{ user.created_at.strftime('%B %Y') }}</span>
+                            </div>
+                            <small class="text-muted">Welcome to the Pawsome Training family!</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Password confirmation validation
+document.addEventListener('DOMContentLoaded', function() {
+    const newPassword = document.getElementById('new_password');
+    const confirmPassword = document.getElementById('confirm_password');
+    
+    if (newPassword && confirmPassword) {
+        function validatePassword() {
+            if (newPassword.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity("Passwords don't match");
+            } else {
+                confirmPassword.setCustomValidity('');
+            }
+        }
+        
+        newPassword.addEventListener('change', validatePassword);
+        confirmPassword.addEventListener('keyup', validatePassword);
+    }
+});
+</script>
+{% endblock %}

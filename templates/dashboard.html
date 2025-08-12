@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}My Appointments - Pawsome Training{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-5 fw-bold">
+                    <i class="fas fa-calendar-alt me-3"></i>My Appointments
+                </h1>
+                <a href="{{ url_for('book_appointment') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Book New Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Initial Consultation Section -->
+            {% if consultations %}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-handshake me-2"></i>Initial Consultation</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% for appointment in consultations %}
+                            <div class="border-bottom p-3 {% if loop.last %}border-0{% endif %}">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <h6 class="mb-1 fw-bold">
+                                            <i class="fas fa-calendar me-2 text-info"></i>
+                                            {{ appointment.appointment_date.strftime('%A, %B %d, %Y') }}
+                                        </h6>
+                                        <p class="mb-1 text-muted">
+                                            <i class="fas fa-clock me-2"></i>
+                                            {{ appointment.appointment_time.strftime('%I:%M %p') }} 
+                                            ({{ appointment.duration_minutes }} mins)
+                                        </p>
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-gift me-1"></i>FREE Assessment
+                                        </span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <span class="badge text-white" style="background-color: #155724;">
+                                            <i class="fas fa-check-circle me-1"></i>Confirmed
+                                        </span>
+                                    </div>
+                                    <div class="col-md-2 text-end">
+                                        <a href="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" 
+                                           class="btn btn-outline-danger btn-sm"
+                                           onclick="return confirm('Are you sure you want to cancel this consultation?')">
+                                            <i class="fas fa-times me-1"></i>Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Training Sessions Section -->
+            {% if training_sessions %}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Training Sessions</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% for appointment in training_sessions %}
+                            <div class="border-bottom p-3 {% if loop.last %}border-0{% endif %}">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <h6 class="mb-1 fw-bold">
+                                            <i class="fas fa-calendar me-2 text-primary"></i>
+                                            {{ appointment.appointment_date.strftime('%A, %B %d, %Y') }}
+                                        </h6>
+                                        <p class="mb-1 text-muted">
+                                            <i class="fas fa-clock me-2"></i>
+                                            {{ appointment.appointment_time.strftime('%I:%M %p') }} 
+                                            ({{ appointment.duration_minutes }} mins)
+                                        </p>
+                                        <span class="badge bg-primary">
+                                            <i class="fas fa-dumbbell me-1"></i>Training Session
+                                        </span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <span class="badge text-white" style="background-color: #155724;">
+                                            <i class="fas fa-check-circle me-1"></i>Confirmed
+                                        </span>
+                                    </div>
+                                    <div class="col-md-2 text-end">
+                                        <a href="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" 
+                                           class="btn btn-outline-danger btn-sm"
+                                           onclick="return confirm('Are you sure you want to cancel this training session?')">
+                                            <i class="fas fa-times me-1"></i>Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- No Appointments State -->
+            {% if not consultations and not training_sessions %}
+                <div class="card shadow-sm">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-calendar-times text-muted mb-3" style="font-size: 4rem;"></i>
+                        <h4 class="text-muted">No Upcoming Appointments</h4>
+                        {% if not has_consultation %}
+                            <p class="text-muted mb-4">Start with a free 15-minute consultation to assess your dog's needs.</p>
+                            <a href="{{ url_for('book_appointment') }}" class="btn btn-warning">
+                                <i class="fas fa-handshake me-2"></i>Book Required Consultation
+                            </a>
+                        {% else %}
+                            <p class="text-muted mb-4">You can now book training sessions.</p>
+                            <a href="{{ url_for('book_appointment') }}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Book Training Session
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Quick Actions -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h6 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2">
+                        {% if has_consultation %}
+                            <div class="col-md-6">
+                                <a href="{{ url_for('book_appointment') }}" class="btn btn-primary w-100">
+                                    <i class="fas fa-plus me-2"></i>Book Training Session
+                                </a>
+                            </div>
+                        {% else %}
+                            <div class="col-md-6">
+                                <a href="{{ url_for('book_appointment') }}" class="btn btn-warning w-100">
+                                    <i class="fas fa-handshake me-2"></i>Book Required Consultation
+                                </a>
+                            </div>
+                        {% endif %}
+                        <div class="col-md-6">
+                            <a href="{{ url_for('profile') }}" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-user me-2"></i>Update Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Profile Status Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0"><i class="fas fa-user me-2"></i>Profile Status</h6>
+                </div>
+                <div class="card-body">
+                    {% if current_user.profile_completed %}
+                        <div class="d-flex align-items-center text-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <span>Profile Complete</span>
+                        </div>
+                        <p class="text-muted small mb-0 mt-2">You can book appointments anytime!</p>
+                    {% else %}
+                        <div class="d-flex align-items-center text-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <span>Profile Incomplete</span>
+                        </div>
+                        <p class="text-muted small mb-2 mt-2">Complete your profile to book appointments.</p>
+                        <a href="{{ url_for('profile') }}" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit me-1"></i>Complete Profile
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Training Tips Card -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h6 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Training Tips</h6>
+                </div>
+                <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                     class="card-img" alt="Golden Retriever Solo for Training Tips" style="height: 150px; object-fit: cover;">
+                <div class="card-body">
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">
+                            <i class="fas fa-paw text-primary me-2"></i>
+                            Bring your dog's favorite treats to the session
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-paw text-primary me-2"></i>
+                            Ensure your dog has had some exercise before training
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-paw text-primary me-2"></i>
+                            Bring a water bowl for your furry friend
+                        </li>
+                        <li class="mb-0">
+                            <i class="fas fa-paw text-primary me-2"></i>
+                            Come with patience and a positive attitude!
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

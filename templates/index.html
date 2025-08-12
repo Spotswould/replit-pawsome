@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-dog me-3"></i>Professional Dog Training in Wales
+                </h1>
+                <p class="lead mb-4">
+                    Welcome to Pawsome Training, your trusted partner for professional dog training services in Llantwit Major, Wales. 
+                    We help you build a stronger, happier relationship with your furry friend through personalized training sessions.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('replit_auth.login') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-calendar-plus me-2"></i>Book Your Session
+                    </a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                <div class="row g-2">
+                    <div class="col-6">
+                        <img src="https://images.unsplash.com/photo-1591769225440-811ad7d6eab3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                             alt="Golden Retriever Head Only" class="img-fluid rounded shadow-sm" style="max-height: 150px; object-fit: cover; width: 100%;">
+                    </div>
+                    <div class="col-6">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                             alt="Dalmatian Head Only Portrait" class="img-fluid rounded shadow-sm" style="max-height: 150px; object-fit: cover; width: 100%;">
+                    </div>
+                    <div class="col-12 mt-2">
+                        <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Jack Russell Terrier Solo" class="img-fluid rounded shadow-sm" style="max-height: 120px; object-fit: cover; width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold mb-3">Why Choose Pawsome Training?</h2>
+                <p class="lead text-muted">Professional, personalized training tailored to you and your dog's needs</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top" alt="Labrador Solo Portrait" style="height: 180px; object-fit: cover;">
+                    <div class="card-body text-center p-4">
+                        <h5 class="card-title">Expert Training</h5>
+                        <p class="card-text">Professional, experienced dog trainer with proven methods that work for dogs of all ages and breeds.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top" alt="Whippet Solo Portrait" style="height: 180px; object-fit: cover;">
+                    <div class="card-body text-center p-4">
+                        <h5 class="card-title">Flexible Scheduling</h5>
+                        <p class="card-text">Book 30-minute sessions Monday through Friday, 9am to 4pm. Choose times that work for your schedule.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top" alt="Terrier Solo Complete Head" style="height: 180px; object-fit: cover;">
+                    <div class="card-body text-center p-4">
+                        <h5 class="card-title">Local to Wales</h5>
+                        <p class="card-text">Based in beautiful Llantwit Major, Wales. Supporting local pet owners with quality training services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-6 fw-bold mb-3 text-dark">Our Training Program, at a Glance</h2>
+                <p class="lead text-dark mb-5">Personalized training sessions designed to address your dog's specific needs and behaviors.</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm bg-light">
+                    <div class="card-body p-4">
+                        <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-handshake text-info" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold text-dark">Initial Consultation</h5>
+                        <p class="card-text text-dark mb-3">FREE mandatory assessment for all new clients to understand your dog's needs and create a training plan.</p>
+                        <span class="badge bg-success text-white fw-bold">15 minutes - FREE</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm bg-light">
+                    <div class="card-body p-4">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-graduation-cap text-primary" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold text-dark">Basic Obedience</h5>
+                        <p class="card-text text-dark mb-3">Essential commands like sit, stay, come, and heel. Perfect for puppies and dogs new to training.</p>
+                        <span class="badge bg-warning text-dark fw-bold">30 minutes</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm bg-light">
+                    <div class="card-body p-4">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-heart text-success" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold text-dark">Behavioral Correction</h5>
+                        <p class="card-text text-dark mb-3">Address problem behaviors like excessive barking, jumping, pulling, and aggression.</p>
+                        <span class="badge bg-warning text-dark fw-bold">30 minutes</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm bg-light">
+                    <div class="card-body p-4">
+                        <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-trophy text-warning" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold text-dark">Advanced Training</h5>
+                        <p class="card-text text-dark mb-3">Specialized training for therapy dogs, service dogs, or advanced tricks and commands.</p>
+                        <span class="badge bg-warning text-dark fw-bold">30 minutes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Info Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="display-6 fw-bold mb-4">Simple Payment Process</h2>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="alert alert-warning d-flex align-items-center" role="alert">
+                            <i class="fas fa-exclamation-triangle me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Required Initial Consultation!</strong> All new clients must complete a free 15-minute assessment before training sessions.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-info d-flex align-items-center" role="alert">
+                            <i class="fas fa-bone me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Treats Included!</strong> Training treats are provided free during all sessions. No upfront payment needed.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-success d-flex align-items-center" role="alert">
+                            <i class="fas fa-credit-card me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Flexible Payment!</strong> All lessons can be paid for on the day, either with cash or card.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-3">Ready to Start Training?</h2>
+        <p class="lead mb-4">Join hundreds of happy pet owners who have transformed their relationship with their dogs</p>
+        <a href="{{ url_for('replit_auth.login') }}" class="btn btn-light btn-lg">
+            <i class="fas fa-paw me-2"></i>Get Started Today
+        </a>
+    </div>
+</section>
+{% endblock %}

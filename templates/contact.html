@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Pawsome Training{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="fas fa-envelope me-3"></i>Get in Touch
+            </h1>
+            <p class="lead">We'd love to hear from you and help you start your dog training journey</p>
+        </div>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="row">
+        <!-- Contact Information -->
+        <div class="col-lg-6 mb-5">
+            <h2 class="display-6 fw-bold mb-4">Contact Information</h2>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-user me-2"></i>Meet Your Trainer</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="fw-bold">Jim Hillier</h6>
+                    <p class="text-muted mb-0">Professional Dog Trainer & Behaviorist</p>
+                </div>
+            </div>
+
+            <div class="list-group shadow-sm">
+                <div class="list-group-item d-flex align-items-center">
+                    <i class="fas fa-envelope text-primary me-3" style="font-size: 1.2rem;"></i>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Email</h6>
+                        <a href="mailto:hillier.jim@gmail.com" class="text-decoration-none">
+                            hillier.jim@gmail.com
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="list-group-item d-flex align-items-center">
+                    <i class="fas fa-phone text-primary me-3" style="font-size: 1.2rem;"></i>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Phone</h6>
+                        <a href="tel:07733320473" class="text-decoration-none">
+                            07733 320473
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="list-group-item d-flex align-items-center">
+                    <i class="fas fa-map-marker-alt text-primary me-3" style="font-size: 1.2rem;"></i>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Location</h6>
+                        <p class="mb-0">Llantwit Major, Wales, UK</p>
+                    </div>
+                </div>
+                
+                <div class="list-group-item d-flex align-items-center">
+                    <i class="fas fa-clock text-primary me-3" style="font-size: 1.2rem;"></i>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Training Hours</h6>
+                        <p class="mb-0">Monday - Friday: 9:00 AM - 4:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form and Quick Actions -->
+        <div class="col-lg-6">
+            <h2 class="display-6 fw-bold mb-4">Send us a Message</h2>
+            
+            <!-- Contact Form -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-paper-plane me-2"></i>Quick Contact Form</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label">Subject</label>
+                                <select class="form-select" id="subject" name="subject" required>
+                                    <option value="">Choose a topic...</option>
+                                    <option value="consultation">Free Initial Consultation</option>
+                                    <option value="training">Training Session Inquiry</option>
+                                    <option value="behavior">Behavior Questions</option>
+                                    <option value="scheduling">Scheduling & Availability</option>
+                                    <option value="other">Other Question</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Your Message</label>
+                                <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell us about your dog and how we can help..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <h3 class="h4 fw-bold mb-3">Quick Actions</h3>
+            
+            {% if current_user.is_authenticated %}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-user-check me-2"></i>Welcome Back!</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">Hi {{ current_user.first_name or 'there' }}! Ready to continue your dog training journey?</p>
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('book_appointment') }}" class="btn btn-primary">
+                                <i class="fas fa-calendar-plus me-2"></i>Book New Appointment
+                            </a>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-calendar-alt me-2"></i>View My Appointments
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-paw me-2"></i>Get Started</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">Ready to start training with your furry friend? Create an account to book your first session!</p>
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('register') }}" class="btn btn-primary">
+                                <i class="fas fa-user-plus me-2"></i>Create Account & Book
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Service Information -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Service Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="alert alert-warning mb-2" role="alert">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Required Initial Consultation!</strong> All new clients must complete a free 15-minute assessment before training sessions.
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="alert alert-info mb-2" role="alert">
+                                <i class="fas fa-repeat me-2"></i>
+                                <strong>Multiple Sessions:</strong> Depending on your dog's behavior, several training sessions are likely needed for best results.
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="alert alert-primary mb-0" role="alert">
+                                <i class="fas fa-bone me-2"></i>
+                                <strong>Treats Included:</strong> Training treats are provided free by Jim during all sessions. No upfront payment needed.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-question-circle me-2"></i>Frequently Asked Questions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion accordion-flush" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What should I bring to the session?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Bring your dog, their favorite treats, a water bowl, and a positive attitude! We'll provide any training equipment needed.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    How long are the training sessions?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Each training session lasts 30 minutes, which is the optimal duration to keep your dog focused and engaged.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can I cancel my appointment?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! You can cancel your appointment anytime through your dashboard or by contacting us directly.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-heart me-2"></i>About Pawsome Training</h5>
+                </div>
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             class="img-fluid h-100" alt="Jack Russell Terrier Portrait" style="object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <p class="mb-3">
+                                Located in the beautiful coastal town of Llantwit Major, Wales, Pawsome Training is dedicated to helping you build a stronger, 
+                                happier relationship with your four-legged family member. Our professional training methods are designed to be effective, 
+                                humane, and enjoyable for both you and your dog.
+                            </p>
+                            <p class="mb-0">
+                                Whether you're dealing with a new puppy who needs basic training, or an older dog with behavioral challenges, 
+                                we're here to help. Our personalized approach ensures that each training session is tailored to your dog's 
+                                specific needs and your family's lifestyle.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
